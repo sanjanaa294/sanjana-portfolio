@@ -105,3 +105,73 @@ window.addEventListener('DOMContentLoaded', () => {
     window.scrollTo(0, 0);
   }
 });
+
+/* ===== CONTACT FORM SUBMISSION ===== */
+const contactForm = document.getElementById('contact-form');
+const contactStatus = document.getElementById('contact-status');
+
+if (contactForm && contactStatus) {
+  contactForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    // Ensure EmailJS SDK is loaded
+    if (typeof emailjs === 'undefined') {
+      showStatus(false, 'EmailJS SDK failed to load. Please refresh the page.');
+      return;
+    }
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+
+    // Disable submit button and show loading state
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = 'Sending... ✉';
+
+    emailjs.sendForm('service_sujvo7t', 'template_ndyj933', contactForm)
+      .then(() => {
+        // Success: reset form, show success state, re-enable button
+        contactForm.reset();
+        showStatus(true);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      })
+      .catch((error) => {
+        // Failure: log error, show failure state, re-enable button
+        console.error('EmailJS Form Submission Error:', error);
+        showStatus(false);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      });
+  });
+}
+
+function showStatus(isSuccess, customMessage) {
+  if (!contactStatus || !contactForm) return;
+
+  if (isSuccess) {
+    contactForm.style.display = 'none';
+    contactStatus.style.display = 'block';
+    contactStatus.innerHTML = `
+      <div style="text-align: center; padding: 10px 0;">
+        <h3 style="font-family: 'Patrick Hand', cursive; font-size: 22px; color: var(--accent); margin-bottom: 12px; font-weight: bold; text-transform: uppercase;">✓ MESSAGE SENT</h3>
+        <p style="font-family: 'Caveat', cursive; font-size: 20px; color: var(--ink); margin-bottom: 6px; line-height: 1.4;">Thanks for reaching out.</p>
+        <p style="font-family: 'Caveat', cursive; font-size: 20px; color: var(--ink); margin-bottom: 24px; line-height: 1.4;">I'll get back to you soon.</p>
+        <button type="button" class="btn sm" onclick="resetContactForm()" style="transform: rotate(1deg);">Send another message</button>
+      </div>
+    `;
+  } else {
+    contactStatus.style.display = 'block';
+    contactStatus.innerHTML = `
+      <div style="border: 2px dashed #ff5b1f; padding: 16px; border-radius: var(--radius); margin-bottom: 20px; background: rgba(255,91,31,0.05); text-align: center;">
+        <h4 style="font-family: 'Patrick Hand', cursive; font-size: 20px; color: #ff5b1f; margin-bottom: 8px; font-weight: bold; text-transform: uppercase;">✗ MESSAGE FAILED</h4>
+        <p style="font-family: 'Caveat', cursive; font-size: 18px; color: var(--ink); margin: 0;">${customMessage || 'Please try again later.'}</p>
+      </div>
+    `;
+    contactStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function resetContactForm() {
+  if (contactStatus) contactStatus.style.display = 'none';
+  if (contactForm) contactForm.style.display = 'flex';
+}

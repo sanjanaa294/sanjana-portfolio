@@ -1483,14 +1483,15 @@
 
         <!-- Right: Contact Form Card -->
         <div class="contact-form-card wobble">
-          <form onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
+          <div id="contact-status" style="display: none;"></div>
+          <form id="contact-form">
             <div class="form-group">
               <label for="contact-name">Name</label>
-              <input type="text" id="contact-name" name="name" placeholder="Your name" required>
+              <input type="text" id="contact-name" name="from_name" placeholder="Your name" required>
             </div>
             <div class="form-group">
               <label for="contact-email">Email</label>
-              <input type="email" id="contact-email" name="email" placeholder="Your email address" required>
+              <input type="email" id="contact-email" name="from_email" placeholder="Your email address" required>
             </div>
             <div class="form-group">
               <label for="contact-message">Message</label>
@@ -1565,11 +1566,19 @@
       <div
         style="margin-top: 36px; padding-top: 18px; border-top: 1px dashed rgba(21,19,15,0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-family: 'Patrick Hand', cursive; font-size: 14px; color: var(--muted);">
         <span>© 2026 Sanjana A. All Rights Reserved.</span>
-        <span class="h-hand" style="font-size: 15px;">made by Preetham Bhandary</span>
+        <span class="h-hand" style="font-size: 15px;">made by Sanjana A Padukone</span>
       </div>
     </div>
   </footer>
 
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function() {
+      emailjs.init({
+        publicKey: "NZdvxiYWacvGLqxVk",
+      });
+    })();
+  </script>
   <script src="shared.js"></script>
 </body>
 
